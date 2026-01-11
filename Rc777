@@ -1,0 +1,147 @@
+-- RC7.7 EXECUTOR (COMPACTO)
+
+pcall(function()
+    game.CoreGui:FindFirstChild("RC7_Executor"):Destroy()
+end)
+
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name = "RC7_Executor"
+
+-- ===== BOTÃO RC7 =====
+local toggle = Instance.new("TextButton", gui)
+toggle.Size = UDim2.new(0,48,0,48)
+toggle.Position = UDim2.new(0,12,0.45,0)
+toggle.Text = "RC7"
+toggle.BackgroundColor3 = Color3.fromRGB(0,120,215)
+toggle.TextColor3 = Color3.new(1,1,1)
+toggle.Font = Enum.Font.SourceSansBold
+toggle.TextSize = 14
+toggle.BorderSizePixel = 0
+toggle.Active = true
+toggle.Draggable = true
+Instance.new("UICorner", toggle).CornerRadius = UDim.new(1,0)
+
+-- ===== LOGIN =====
+local login = Instance.new("Frame", gui)
+login.Size = UDim2.new(0,280,0,150)
+login.Position = UDim2.new(0.36,0,0.32,0)
+login.BackgroundColor3 = Color3.fromRGB(25,25,25)
+login.Visible = false
+login.Active = true
+login.Draggable = true
+
+local lt = Instance.new("TextLabel", login)
+lt.Size = UDim2.new(1,0,0,30)
+lt.BackgroundColor3 = Color3.fromRGB(0,120,215)
+lt.Text = "RC7.7 Login"
+lt.TextColor3 = Color3.new(1,1,1)
+lt.Font = Enum.Font.SourceSansBold
+lt.TextSize = 16
+
+local pass = Instance.new("TextBox", login)
+pass.Position = UDim2.new(0.1,0,0.42,0)
+pass.Size = UDim2.new(0.8,0,0,30)
+pass.PlaceholderText = "Senha"
+pass.BackgroundColor3 = Color3.fromRGB(15,15,15)
+pass.TextColor3 = Color3.new(1,1,1)
+pass.BorderSizePixel = 0
+
+local lbtn = Instance.new("TextButton", login)
+lbtn.Position = UDim2.new(0.3,0,0.68,0)
+lbtn.Size = UDim2.new(0.4,0,0,30)
+lbtn.Text = "Login"
+lbtn.BackgroundColor3 = Color3.fromRGB(0,120,215)
+lbtn.TextColor3 = Color3.new(1,1,1)
+lbtn.Font = Enum.Font.SourceSansBold
+lbtn.TextSize = 14
+lbtn.BorderSizePixel = 0
+
+-- ===== EXECUTOR =====
+local exec = Instance.new("Frame", gui)
+exec.Size = UDim2.new(0,460,0,300)
+exec.Position = UDim2.new(0.25,0,0.26,0)
+exec.BackgroundColor3 = Color3.fromRGB(245,245,245)
+exec.Visible = false
+exec.Active = true
+exec.Draggable = true
+
+local top = Instance.new("TextLabel", exec)
+top.Size = UDim2.new(1,0,0,34)
+top.BackgroundColor3 = Color3.fromRGB(0,120,215)
+top.Text = "RC7 Executor"
+top.TextColor3 = Color3.new(1,1,1)
+top.Font = Enum.Font.SourceSansBold
+top.TextSize = 16
+
+-- ===== BOTÕES (ESQUERDA) =====
+local execBtn = Instance.new("TextButton", exec)
+execBtn.Size = UDim2.new(0.24,0,0,46)
+execBtn.Position = UDim2.new(0.04,0,0.32,0)
+execBtn.Text = "Execute"
+execBtn.BackgroundColor3 = Color3.fromRGB(0,120,215)
+execBtn.TextColor3 = Color3.new(1,1,1)
+execBtn.Font = Enum.Font.SourceSansBold
+execBtn.TextSize = 16
+execBtn.BorderSizePixel = 0
+
+local clearBtn = Instance.new("TextButton", exec)
+clearBtn.Size = UDim2.new(0.24,0,0,46)
+clearBtn.Position = UDim2.new(0.04,0,0.50,0)
+clearBtn.Text = "Clear"
+clearBtn.BackgroundColor3 = Color3.fromRGB(30,90,170)
+clearBtn.TextColor3 = Color3.new(1,1,1)
+clearBtn.Font = Enum.Font.SourceSansBold
+clearBtn.TextSize = 16
+clearBtn.BorderSizePixel = 0
+
+-- ===== SCRIPT BOX (DIREITA) =====
+local box = Instance.new("TextBox", exec)
+box.Position = UDim2.new(0.32,0,0.16,0)
+box.Size = UDim2.new(0.64,0,0.72,0)
+box.BackgroundColor3 = Color3.new(1,1,1)
+box.TextColor3 = Color3.fromRGB(25,25,25)
+box.Font = Enum.Font.Code
+box.TextSize = 13
+box.MultiLine = true
+box.TextWrapped = true
+box.TextXAlignment = Enum.TextXAlignment.Left
+box.TextYAlignment = Enum.TextYAlignment.Top
+box.ClearTextOnFocus = false
+box.BorderColor3 = Color3.fromRGB(0,120,215)
+box.Text = "-- Cole seu script aqui"
+
+-- ===== LÓGICA =====
+local opened = false
+local logged = false
+
+toggle.MouseButton1Click:Connect(function()
+    opened = not opened
+    login.Visible = false
+    exec.Visible = false
+    if opened then
+        if logged then exec.Visible = true else login.Visible = true end
+    end
+end)
+
+lbtn.MouseButton1Click:Connect(function()
+    if pass.Text == "Rc7.7" then
+        logged = true
+        login.Visible = false
+        exec.Visible = true
+    else
+        pass.Text = ""
+        pass.PlaceholderText = "Senha errada"
+    end
+end)
+
+execBtn.MouseButton1Click:Connect(function()
+    if box.Text ~= "" then
+        pcall(function()
+            loadstring(box.Text)()
+        end)
+    end
+end)
+
+clearBtn.MouseButton1Click:Connect(function()
+    box.Text = ""
+end)
